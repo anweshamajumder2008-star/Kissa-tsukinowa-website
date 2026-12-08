@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tsuki no Wa Kissaten — siphon coffee &amp; a listening room</title>
+<meta name="claude:search" content="Website for Tsuki no Wa, a fictional Showa-style Japanese kissaten (coffee house) serving siphon and hand-drip coffee, tamago sando and purin, with a vinyl listening room. Browse the menu, the siphon ritual, the record shelf and visiting hours. Looks like a lamp-lit green and amber jazz kissa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EFE9D8; --ink:#1E2B25; --muted:#5C6A60; --wall:#1B2A23; --wall2:#14201A;
+  --lamp:#E7A23C; --tobacco:#7A4E2D; --line:rgba(30,43,37,.2); --card:#E6DEC8;
+  --serif:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',Georgia,serif;
+  --sans:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#16211B;--ink:#EDE6D2;--muted:#A3AE9F;--line:rgba(237,230,210,.18);--card:#1D2B24;--tobacco:#C48A5A;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#16211B;--ink:#EDE6D2;--muted:#A3AE9F;--line:rgba(237,230,210,.18);--card:#1D2B24;--tobacco:#C48A5A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.7 var(--sans)}
+img,svg{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.15;margin:0}
+h2{font-size:clamp(28px,4.2vw,44px);letter-spacing:.01em}
+p{margin:0 0 1em;max-width:62ch}
+.k{font-family:var(--serif);color:var(--lamp)}
+
+/* hero */
+.hero{background:radial-gradient(ellipse 60% 70% at 78% 40%,#2B3F33 0%,var(--wall) 55%,var(--wall2) 100%);color:#EDE6D2;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px;flex-wrap:wrap}
+.logo{font-family:var(--serif);font-weight:800;font-size:20px;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo i{width:22px;height:22px;border-radius:50%;border:2px solid var(--lamp);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:4px 0 0 4px;border-radius:50%;background:var(--lamp);width:10px;height:10px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--lamp)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;padding:36px 0 84px}
+.hero h1{font-size:clamp(38px,6.4vw,76px);letter-spacing:.005em}
+.hero .sub{margin-top:22px;font-size:18px;color:#CFC8B4}
+.open{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:10px 18px;border:1px solid rgba(237,230,210,.3);border-radius:99px;font-size:15px}
+.open b{width:9px;height:9px;border-radius:50%;background:var(--lamp);box-shadow:0 0 12px var(--lamp)}
+.vert{writing-mode:vertical-rl;font-family:var(--serif);font-size:15px;letter-spacing:.5em;color:var(--lamp);position:absolute;right:0;top:20px}
+.siphon-box{position:relative;display:flex;justify-content:center}
+.siphon-box button{position:absolute;bottom:-6px;background:none;border:1px solid rgba(237,230,210,.35);color:inherit;font:inherit;font-size:14px;padding:8px 16px;border-radius:99px;cursor:pointer}
+.siphon-box button:hover{border-color:var(--lamp);color:var(--lamp)}
+#water{transform-origin:bottom;animation:rise 7s ease-in-out 1 .6s both}
+#water.again{animation:none}
+@keyframes rise{0%{transform:translateY(0)}38%{transform:translateY(-150px)}100%{transform:translateY(-150px)}}
+.bub{animation:bub 1.6s linear infinite;opacity:0}
+.bub:nth-child(2){animation-delay:.5s}.bub:nth-child(3){animation-delay:1s}
+@keyframes bub{0%{transform:translateY(0);opacity:0}20%{opacity:.8}100%{transform:translateY(-70px);opacity:0}}
+
+/* sections */
+section{padding:88px 0}
+.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.fact{border-left:2px solid var(--lamp);padding-left:16px;margin:0 0 20px}
+.fact b{font-family:var(--serif);font-size:20px;display:block}
+.fact span{color:var(--muted);font-size:15px}
+
+/* menu */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:30px 0 8px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;font:500 16px var(--sans);color:var(--muted);padding:12px 16px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--lamp)}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:18px 0;border-bottom:1px dotted var(--line)}
+.item h3{font-size:21px}
+.item .p{font-family:var(--serif);font-weight:600;font-size:19px;color:var(--tobacco)}
+.item p{grid-column:1;margin:0;color:var(--muted);font-size:15.5px}
+.item small{grid-column:1/-1;font-size:13.5px;color:var(--tobacco)}
+.panel[hidden]{display:none}
+
+/* ritual */
+.ritual{background:var(--wall);color:#EDE6D2}
+.ritual p{color:#CFC8B4}
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.steps li{padding:0 22px 0 0;position:relative;counter-increment:s;border-top:2px solid rgba(237,230,210,.25);padding-top:22px}
+.steps li::before{content:counter(s);position:absolute;top:-15px;left:0;width:28px;height:28px;border-radius:50%;background:var(--lamp);color:var(--wall);font:800 14px/28px var(--serif);text-align:center}
+.steps h3{font-size:20px;margin-bottom:6px}
+.steps .t{font-family:var(--serif);color:var(--lamp);font-size:15px}
+.steps p{font-size:15px;margin:6px 0 0}
+
+/* listening room */
+.room{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.shelf{display:grid;gap:8px;margin-top:22px}
+.rec{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid transparent;border-radius:6px;padding:12px 14px;color:inherit;font:inherit;cursor:pointer}
+.rec:hover{border-color:var(--lamp)}.rec[aria-pressed="true"]{border-color:var(--lamp);background:transparent}
+.rec .sl{width:10px;height:44px;border-radius:2px;flex:none}
+.rec b{font-family:var(--serif);font-size:17px;display:block;line-height:1.3}
+.rec span{font-size:13.5px;color:var(--muted)}
+.deck{position:sticky;top:24px;background:var(--wall);color:#EDE6D2;border-radius:14px;padding:34px;text-align:center}
+.disc{width:min(260px,70%);aspect-ratio:1;border-radius:50%;margin:0 auto 22px;background:repeating-radial-gradient(circle,#0c1310 0 2px,#16211B 2px 4px);position:relative;animation:spin 5s linear infinite;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.disc::before{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--lbl,var(--lamp))}
+.disc::after{content:"";position:absolute;inset:48.5%;border-radius:50%;background:#0c1310}
+@keyframes spin{to{transform:rotate(360deg)}}
+.deck h3{font-size:24px}.deck p{margin:8px auto 0;color:#CFC8B4;font-size:15px}
+.rules{margin-top:30px;padding:0;list-style:none;font-size:15.5px}
+.rules li{padding:10px 0;border-bottom:1px dotted var(--line)}
+
+/* visit */
+.visit{background:var(--card)}
+.hours{width:100%;border-collapse:collapse;font-size:16px;margin-top:18px}
+.hours td{padding:9px 0;border-bottom:1px dotted var(--line)}.hours td:last-child{text-align:right;font-family:var(--serif);font-weight:600}
+.hours tr.today td{color:var(--tobacco);font-weight:700}
+footer{background:var(--wall2);color:#A9B3A5;padding:38px 0;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:860px){
+ .hero-grid,.split,.room{grid-template-columns:1fr;gap:36px}
+ .steps{grid-template-columns:1fr 1fr;gap:42px 0}
+ .vert{display:none}.deck{position:static}
+ section{padding:64px 0}
+}
+@media (max-width:480px){.steps{grid-template-columns:1fr}nav ul{gap:14px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){#water{animation:none;transform:translateY(-150px)}.bub,.disc{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap" style="position:relative">
+  <nav>
+   <a class="logo" href="#top"><i></i>Tsuki no Wa <span style="font-weight:400;opacity:.7;font-size:15px">月の輪</span></a>
+   <ul><li><a href="#menu">Menu</a></li><li><a href="#ritual">The siphon</a></li><li><a href="#room">Listening room</a></li><li><a href="#visit">Visit</a></li></ul>
+  </nav>
+  <span class="vert" aria-hidden="true">昭和の喫茶店</span>
+  <div class="hero-grid" id="top">
+   <div>
+    <h1>Fifty-eight seconds, stirred twice.</h1>
+    <p class="sub">A twelve-seat kissaten in a former tatami shop. Every cup is brewed in a glass siphon over a halogen beam, and the record on the turntable has been chosen for the hour.</p>
+    <div class="open"><b></b><span id="openState">Lamps on at 8:00</span></div>
+   </div>
+   <div class="siphon-box">
+    <svg viewBox="0 0 260 400" width="260" role="img" aria-label="Animated glass siphon coffee brewer: water rises from the lower flask into the upper chamber">
+     <defs><clipPath id="up"><path d="M88 30h84v96c0 18-10 30-22 38v6h-40v-6c-12-8-22-20-22-38z"/></clipPath>
+     <clipPath id="lo"><path d="M60 250c0-30 20-48 40-56h60c20 8 40 26 40 56 0 46-30 86-70 86s-70-40-70-86z"/></clipPath></defs>
+     <path d="M88 30h84v96c0 18-10 30-22 38v6h-40v-6c-12-8-22-20-22-38z" fill="rgba(237,230,210,.06)" stroke="#EDE6D2" stroke-width="2.5"/>
+     <g clip-path="url(#up)"><rect x="80" y="226" width="100" height="200" fill="#5A3A22" id="water"/></g>
+     <rect x="124" y="144" width="12" height="120" fill="rgba(237,230,210,.25)" stroke="#EDE6D2" stroke-width="2"/>
+     <path d="M60 250c0-30 20-48 40-56h60c20 8 40 26 40 56 0 46-30 86-70 86s-70-40-70-86z" fill="rgba(237,230,210,.05)" stroke="#EDE6D2" stroke-width="2.5"/>
+     <g clip-path="url(#lo)"><rect x="50" y="280" width="160" height="70" fill="#5A3A22" opacity=".9"/></g>
+     <g fill="#EDE6D2"><circle class="bub" cx="115" cy="320" r="4"/><circle class="bub" cx="140" cy="326" r="3"/><circle class="bub" cx="128" cy="316" r="2.5"/></g>
+     <rect x="70" y="352" width="120" height="14" rx="3" fill="#E7A23C"/>
+     <path d="M110 366h40l22 34H88z" fill="#E7A23C" opacity=".25"/>
+     <ellipse cx="130" cy="30" rx="48" ry="5" fill="none" stroke="#EDE6D2" stroke-width="2.5"/>
+    </svg>
+    <button id="replay" type="button">Brew again</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section id="about">
+ <div class="wrap split">
+  <div>
+   <h2>A kissa, not a café.</h2>
+  </div>
+  <div>
+   <p>Kissaten were the living rooms of postwar Japan: cigarette-brown walls, one good machine, a regular who never needs to order. Tsuki no Wa keeps that grammar, minus the smoke. We do a short list of things and do them slowly.</p>
+   <p>The house blend is roasted dark in Nakagyō every Tuesday, aged nine days, and ground only when your name is called.</p>
+   <div style="margin-top:28px">
+    <div class="fact"><b>Twelve seats, one counter</b><span>Parties of three or more are seated at the window table. No laptops after 2 pm.</span></div>
+    <div class="fact"><b>Roasted Tuesday, poured from the tenth day</b><span>Beans rest in glass jars behind the counter, labelled by roast date.</span></div>
+    <div class="fact"><b>Opened 2019, in a tatami shop of 1962</b><span>The original cedar counter stayed. The tatami went to the floor of the record room.</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="menu" style="background:var(--card)">
+ <div class="wrap">
+  <h2>Menu</h2>
+  <p style="color:var(--muted);margin-top:12px">Everything is made in the order it arrives. Prices in yen, tax included.</p>
+  <div class="tabs" role="tablist" aria-label="Menu sections">
+   <button role="tab" aria-selected="true" aria-controls="p0" id="t0">Siphon</button>
+   <button role="tab" aria-selected="false" aria-controls="p1" id="t1" tabindex="-1">Hand drip</button>
+   <button role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">Kissa plates</button>
+   <button role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">Sweets</button>
+  </div>
+  <div class="panel" id="p0" role="tabpanel" aria-labelledby="t0">
+   <div class="item"><h3>Tsuki Blend</h3><span class="p">¥720</span><p>Dark, round, a little like toasted walnut. The house blend since opening day.</p><small>Brewed at 92°C, 58 seconds, two stirs</small></div>
+   <div class="item"><h3>Yirgacheffe, washed</h3><span class="p">¥880</span><p>Bergamot and peach tea. Brewed lighter and faster so the floral notes survive the glass.</p><small>Brewed at 88°C, 45 seconds</small></div>
+   <div class="item"><h3>Old Crop Sumatra</h3><span class="p">¥840</span><p>Cedar, cocoa nib, damp earth. The one regulars ask for by feel rather than by name.</p><small>Brewed at 94°C, 65 seconds</small></div>
+   <div class="item"><h3>Royal milk siphon</h3><span class="p">¥920</span><p>Blend brewed double-strength, finished with warm Hokkaido milk and a sugar cube on the saucer.</p></div>
+  </div>
+  <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1" hidden>
+   <div class="item"><h3>Nel drip, Tsuki Blend</h3><span class="p">¥760</span><p>Poured through a flannel cloth that is boiled each night and stored wet. Heavier body, no paper taste.</p><small>Ready in about six minutes</small></div>
+   <div class="item"><h3>Kopi-style ice drip</h3><span class="p">¥850</span><p>Cold water, one drop every two seconds, nine hours. Brewed in the window and sold until it runs out.</p></div>
+   <div class="item"><h3>Aged coffee, 2021 crop</h3><span class="p">¥1,200</span><p>Beans kept five years in a cedar box. Mellow, almost sherry-like. Six cups on the shelf.</p></div>
+  </div>
+  <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+   <div class="item"><h3>Tamago sando</h3><span class="p">¥780</span><p>Thick-set omelette, Kewpie, milk bread cut hot. Cut into three so it fits in one hand.</p></div>
+   <div class="item"><h3>Napolitan</h3><span class="p">¥980</span><p>Ketchup spaghetti with sausage, green pepper and onion, served on an oval steel plate as it was in 1965.</p><small>Comes with a small cream soda float for ¥300 more</small></div>
+   <div class="item"><h3>Toast set, morning only</h3><span class="p">¥650</span><p>Thick-cut toast, butter, red bean paste, and one hard-boiled egg. Served until 11 am.</p></div>
+  </div>
+  <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+   <div class="item"><h3>Kissa purin</h3><span class="p">¥520</span><p>Firm custard, dark caramel, a spoonful of whipped cream and one maraschino cherry. Not negotiable.</p></div>
+   <div class="item"><h3>Cream soda</h3><span class="p">¥640</span><p>Melon syrup, soda, vanilla ice cream. Green, loud, and the only drink we serve with a long spoon.</p></div>
+   <div class="item"><h3>Coffee jelly</h3><span class="p">¥560</span><p>Brewed Sumatra set with agar, poured with cold cream. Pairs with the hot Tsuki Blend.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="ritual" class="ritual">
+ <div class="wrap">
+  <h2>The siphon, start to finish</h2>
+  <p style="margin-top:14px">It takes about four minutes and you watch all of it from the counter. Here is what the barista is doing.</p>
+  <ol class="steps">
+   <li><span class="t">0:00</span><h3>Heat</h3><p>Water goes in the lower flask and the halogen beam is lit. It is steady at 92°C and quiet.</p></li>
+   <li><span class="t">0:40</span><h3>Rise</h3><p>Steam pressure pushes the water up the tube into the upper chamber. The grounds go in.</p></li>
+   <li><span class="t">0:45 and 1:30</span><h3>Stir twice</h3><p>One slow turn each, with a bamboo paddle, to wet the bed evenly. The timer is switched off after the second.</p></li>
+   <li><span class="t">1:43</span><h3>Fall</h3><p>The lamp comes off and the coffee is pulled back down through a cloth filter, leaving a domed cake of grounds above.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section id="room">
+ <div class="wrap room">
+  <div>
+   <h2>The listening room</h2>
+   <p style="margin-top:14px;color:var(--muted)">Two hundred and forty records, played start to finish on a pair of 1970s horn speakers. Tap a sleeve to see what is on the platter.</p>
+   <div class="shelf" id="shelf">
+    <button class="rec" type="button" data-t="Kind of Blue" data-a="Miles Davis · 1959" data-n="Morning set. Played at low volume while the first siphons rise." data-c="#4C7A9A" aria-pressed="true"><span class="sl" style="background:#4C7A9A"></span><div><b>Kind of Blue</b><span>Miles Davis · 1959 · morning</span></div></button>
+    <button class="rec" type="button" data-t="Misty" data-a="Erroll Garner · 1954" data-n="The 3 pm record, for when the room is half empty and the light is low." data-c="#B7473A" aria-pressed="false"><span class="sl" style="background:#B7473A"></span><div><b>Misty</b><span>Erroll Garner · 1954 · afternoon</span></div></button>
+    <button class="rec" type="button" data-t="Time Out" data-a="Dave Brubeck Quartet · 1959" data-n="Plays on rainy days. Take Five lands exactly as the second siphon is poured." data-c="#D8A640" aria-pressed="false"><span class="sl" style="background:#D8A640"></span><div><b>Time Out</b><span>Dave Brubeck Quartet · 1959 · rainy days</span></div></button>
+    <button class="rec" type="button" data-t="Bud Powell in Paris" data-a="Bud Powell · 1964" data-n="Late-evening record. Rough, hurried, and exactly what a last coffee should sound like." data-c="#6B8F5F" aria-pressed="false"><span class="sl" style="background:#6B8F5F"></span><div><b>Bud Powell in Paris</b><span>Bud Powell · 1964 · evening</span></div></button>
+   </div>
+  </div>
+  <div>
+   <div class="deck" aria-live="polite">
+    <div class="disc" id="disc" aria-hidden="true"></div>
+    <h3 id="dT">Kind of Blue</h3>
+    <p id="dA" style="color:var(--lamp)">Miles Davis · 1959</p>
+    <p id="dN">Morning set. Played at low volume while the first siphons rise.</p>
+   </div>
+   <ul class="rules">
+    <li><b>Quiet during side one.</b> Talk quietly. Pause the conversation for the first track of each side.</li>
+    <li><b>Phones face down.</b> On the counter, in the pocket, or on the shelf by the door.</li>
+    <li><b>Requests go on a card.</b> We play one a day, picked at closing.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="visit" class="visit">
+ <div class="wrap split">
+  <div>
+   <h2>Visit</h2>
+   <p style="margin-top:14px">2-14 Tsukiyo-cho, Nakagyō-ku<br>Second door past the shuttered tatami shop sign, down three steps.</p>
+   <p style="color:var(--muted);font-size:15px">Walk-ins only. We hold the window table for groups of three or more until 10 am on weekends.</p>
+  </div>
+  <div>
+   <table class="hours" aria-label="Opening hours">
+    <tbody>
+     <tr data-d="1"><td>Monday</td><td>Closed</td></tr>
+     <tr data-d="2"><td>Tuesday</td><td>8:00 to 18:00</td></tr>
+     <tr data-d="3"><td>Wednesday</td><td>8:00 to 18:00</td></tr>
+     <tr data-d="4"><td>Thursday</td><td>8:00 to 18:00</td></tr>
+     <tr data-d="5"><td>Friday</td><td>8:00 to 21:00</td></tr>
+     <tr data-d="6"><td>Saturday</td><td>9:00 to 21:00</td></tr>
+     <tr data-d="0"><td>Sunday</td><td>9:00 to 17:00</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Tsuki no Wa Kissaten, 月の輪喫茶店</span><span>Closed Mondays and the first Tuesday of the rainy season.</span></div></footer>
+
+<script>
+(function(){
+  // menu tabs
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function show(i){tabs.forEach(function(t,j){var on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i)});
+    t.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;
+      if(n===null)return;n=(n+tabs.length)%tabs.length;show(n);tabs[n].focus();
+    });
+  });
+  // records
+  var recs=[].slice.call(document.querySelectorAll('.rec'));
+  var disc=document.getElementById('disc');
+  function pick(b){
+    recs.forEach(function(r){r.setAttribute('aria-pressed',r===b)});
+    document.getElementById('dT').textContent=b.dataset.t;
+    document.getElementById('dA').textContent=b.dataset.a;
+    document.getElementById('dN').textContent=b.dataset.n;
+    disc.style.setProperty('--lbl',b.dataset.c);
+  }
+  recs.forEach(function(b){b.addEventListener('click',function(){pick(b)})});
+  pick(recs[0]);
+  // siphon replay
+  var w=document.getElementById('water');
+  document.getElementById('replay').addEventListener('click',function(){
+    w.classList.add('again');void w.getBoundingClientRect();w.classList.remove('again');
+  });
+  // hours: highlight today, open state (venue time is Japan Standard Time)
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));
+  var d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+  var row=document.querySelector('tr[data-d="'+d+'"]');if(row)row.classList.add('today');
+  var hrs={0:[540,1020],1:null,2:[480,1080],3:[480,1080],4:[480,1080],5:[480,1260],6:[540,1260]}[d];
+  var s=document.getElementById('openState');
+  if(!hrs)s.textContent='Closed today, back tomorrow';
+  else if(m>=hrs[0]&&m<hrs[1])s.textContent='Lamps on, siphons going';
+  else if(m<hrs[0])s.textContent='Lamps on at '+Math.floor(hrs[0]/60)+':00';
+  else s.textContent='Closed for the evening';
+})();
+</script>
+</body>
+</html>
